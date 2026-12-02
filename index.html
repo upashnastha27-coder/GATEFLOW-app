@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GateFlow – Interactive Digital Logic Gate Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation & Action Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">⚡</div>
+      <div>
+        <h1>GateFlow</h1>
+        <p class="subtitle">Interactive Digital Logic Gate Simulator</p>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <label class="select-group" for="presetSelect">
+        <span>Presets:</span>
+        <select id="presetSelect">
+          <option value="">-- Load Example --</option>
+          <option value="basic-and">Basic AND Gate</option>
+          <option value="half-adder">Half Adder (Sum &amp; Carry)</option>
+          <option value="nand-xor">XOR using NAND Gates</option>
+        </select>
+      </label>
+
+      <button id="saveBtn" class="btn btn-secondary" type="button" title="Save current circuit to browser localStorage">
+        Save
+      </button>
+      <button id="loadBtn" class="btn btn-secondary" type="button" title="Load last saved circuit from browser localStorage">
+        Load Saved
+      </button>
+      <button id="clearBtn" class="btn btn-danger" type="button" title="Clear all gates and wires">
+        Clear
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <main class="app-layout">
+    <!-- Left Sidebar: Component Palette -->
+    <aside class="sidebar" aria-label="Component Palette">
+      <section class="palette-section">
+        <h2>I/O Components</h2>
+        <div class="palette-grid">
+          <button class="palette-btn io-btn" data-type="INPUT" type="button">
+            <span class="badge in-badge">IN</span>
+            <span>Input Switch</span>
+          </button>
+          <button class="palette-btn io-btn" data-type="OUTPUT" type="button">
+            <span class="badge out-badge">OUT</span>
+            <span>Output LED</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="palette-section">
+        <h2>Logic Gates</h2>
+        <div class="palette-grid">
+          <button class="palette-btn" data-type="AND" type="button">
+            <span class="gate-code">AND</span>
+            <small>A · B</small>
+          </button>
+          <button class="palette-btn" data-type="OR" type="button">
+            <span class="gate-code">OR</span>
+            <small>A + B</small>
+          </button>
+          <button class="palette-btn" data-type="NOT" type="button">
+            <span class="gate-code">NOT</span>
+            <small>A′</small>
+          </button>
+          <button class="palette-btn" data-type="NAND" type="button">
+            <span class="gate-code">NAND</span>
+            <small>(A · B)′</small>
+          </button>
+          <button class="palette-btn" data-type="NOR" type="button">
+            <span class="gate-code">NOR</span>
+            <small>(A + B)′</small>
+          </button>
+          <button class="palette-btn" data-type="XOR" type="button">
+            <span class="gate-code">XOR</span>
+            <small>A ⊕ B</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="palette-section help-box">
+        <h2>How to Use</h2>
+        <ul>
+          <li><strong>Add:</strong> Click any component above.</li>
+          <li><strong>Move:</strong> Drag a component card.</li>
+          <li><strong>Wire:</strong> Click a right <span class="dot-hint out"></span> pin, then a left <span class="dot-hint in"></span> pin.</li>
+          <li><strong>Toggle:</strong> Click an Input Switch to flip <code>0</code> / <code>1</code>.</li>
+          <li><strong>Delete:</strong> Click a wire to remove it, or click <code>×</code> on a node.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Center: Interactive Circuit Canvas -->
+    <section class="canvas-wrapper">
+      <div class="status-bar">
+        <span id="statusMessage">Ready — add components or choose a preset circuit.</span>
+        <span id="circuitStats" class="stats-pill">0 Nodes · 0 Wires</span>
+      </div>
+
+      <div id="workspace" class="workspace" aria-label="Circuit Simulator Canvas">
+        <!-- SVG Layer for Wires -->
+        <svg id="wireLayer" class="wire-layer" xmlns="http://www.w3.org/2000/svg"></svg>
+        <!-- Dynamic Node Cards are rendered here by script.js -->
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Live Truth Table & Gate Reference -->
+    <aside class="inspector" aria-label="Truth Table and Reference">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Live Truth Table</h2>
+          <span id="truthBadge" class="mini-badge">Auto</span>
+        </div>
+        <div id="truthTableContainer" class="truth-container">
+          <p class="empty-note">Add at least one Input and one Output LED to generate a truth table.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Gate Quick Reference</h2>
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Gate</th>
+              <th>Rule (HIGH = 1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>AND</strong></td><td>1 only if all inputs are 1</td></tr>
+            <tr><td><strong>OR</strong></td><td>1 if at least one input is 1</td></tr>
+            <tr><td><strong>NOT</strong></td><td>Inverts the input (0 ↔ 1)</td></tr>
+            <tr><td><strong>NAND</strong></td><td>0 only if all inputs are 1</td></tr>
+            <tr><td><strong>NOR</strong></td><td>1 only if all inputs are 0</td></tr>
+            <tr><td><strong>XOR</strong></td><td>1 when inputs are different</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
